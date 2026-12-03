@@ -91,7 +91,7 @@ export type Content = {
     p2: string;
     p3: string;
   };
-  partners: { eyebrow: string; hint: string; close: string; items: Partner[] };
+  partners: { eyebrow: string; lineOne: string; lineTwo: string; hint: string; close: string; items: Partner[] };
   transition: { lineOne: string; lineTwo: string };
   contact: {
     eyebrow: string;
@@ -385,7 +385,11 @@ export const content: Record<Lang, Content> = {
       of: "/",
       items: gallery.tr,
     },
-    partners: { eyebrow: "Kurumlar", hint: "Ayrıntı için bir kuruma dokun", close: "Kapat", items: partners.tr },
+    partners: {
+      eyebrow: "Kurumlar",
+      lineOne: "Bu yolda yalnız değiliz.",
+      lineTwo: "Bize güvenen kurumlarla büyüyoruz.",
+      hint: "Ayrıntı için bir kuruma dokun", close: "Kapat", items: partners.tr },
     transition: { lineOne: "İletişim,", lineTwo: "herkes için erişilebilir olmalı." },
     contact: {
       eyebrow: "İletişim",
@@ -525,7 +529,11 @@ export const content: Record<Lang, Content> = {
       of: "of",
       items: gallery.en,
     },
-    partners: { eyebrow: "Institutions", hint: "Tap an institution for details", close: "Close", items: partners.en },
+    partners: {
+      eyebrow: "Institutions",
+      lineOne: "We are not alone on this path.",
+      lineTwo: "We grow with institutions that believe in us.",
+      hint: "Tap an institution for details", close: "Close", items: partners.en },
     transition: { lineOne: "Communication", lineTwo: "should be accessible to everyone." },
     contact: {
       eyebrow: "Contact",

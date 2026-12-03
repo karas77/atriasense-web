@@ -1,0 +1,158 @@
+/* ───────── Liquid glass (iOS 26 benzeri) ─────────
+   Katmanlar: (1) ton + arka plan filtresi (Chromium'da SVG kırılma haritası, diğerlerinde
+   bulanık cam), (2) ::before kenar parlaması (specular rim, ışık sol üstten),
+   (3) ::after iç parıltı, (4) derinlik gölgesi. Metin her zaman tonun üstünde. */
+.lg {
+  --lg-tint: rgb(255 255 255 / 0.4);
+  --lg-rim: rgb(255 255 255 / 0.95);
+  --lg-rim-soft: rgb(255 255 255 / 0.22);
+  --lg-sheen: rgb(255 255 255 / 0.38);
+  --lg-drop: rgb(6 32 69 / 0.22);
+  isolation: isolate;
+  background: var(--lg-tint) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow:
+    0 14px 34px -16px var(--lg-drop),
+    0 2px 6px -2px rgb(6 32 69 / 0.1),
+    inset 0 1px 0.5px rgb(255 255 255 / 0.7),
+    inset 0 -1px 1px rgb(255 255 255 / 0.18),
+    inset 0 0 22px -8px rgb(255 255 255 / 0.5) !important;
+  border-color: transparent !important;
+  transition:
+    transform 0.3s cubic-bezier(0, 0, 0.5, 1),
+    box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1),
+    background-color 0.3s ease;
+}
+/* Konumlandırılmamış öğelere göreli konum (öğenin kendi konum kuralı önceliklidir). */
+:where(.lg) {
+  position: relative;
+}
+/* Chromium: gerçek kırılma (bulanıklık filtrenin içinde). */
+html.lg-svg .lg[data-lg-on] {
+  -webkit-backdrop-filter: var(--lg-backdrop);
+  backdrop-filter: var(--lg-backdrop);
+}
+.lg::before,
+.lg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Kenar parlaması: gradyan çerçeve, maskeyle yalnız 1.25px'lik halka kalır. */
+.lg::before {
+  padding: 1.25px;
+  background: linear-gradient(
+    140deg,
+    var(--lg-rim) 0%,
+    var(--lg-rim-soft) 24%,
+    rgb(255 255 255 / 0) 46%,
+    rgb(255 255 255 / 0.06) 70%,
+    var(--lg-rim) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* İç parıltı: üst kenarda yumuşak ışık, ortası temiz. */
+.lg::after {
+  inset: 1px;
+  background:
+    radial-gradient(120% 70% at 28% 0%, var(--lg-sheen), transparent 58%),
+    radial-gradient(90% 60% at 80% 110%, rgb(255 255 255 / 0.12), transparent 60%);
+}
+@media (hover: hover) {
+  button.lg:hover,
+  a.lg:hover {
+    transform: translateY(-1px) scale(1.02);
+  }
+}
+button.lg:active,
+a.lg:active {
+  transform: scale(0.98);
+}
+
+/* Varyantlar (kontrast: ton saydamlığı, en kötü zeminde AA sağlayacak şekilde seçildi). */
+.lg--navy {
+  --lg-tint: rgb(6 32 69 / 0.9);
+  --lg-rim: rgb(255 255 255 / 0.55);
+  --lg-rim-soft: rgb(255 255 255 / 0.12);
+  --lg-sheen: rgb(255 255 255 / 0.16);
+  color: var(--ivory) !important;
+}
+.lg--navy:hover {
+  --lg-tint: rgb(11 47 99 / 0.86);
+}
+.lg--lime {
+  --lg-tint: rgb(205 252 138 / 0.86);
+  --lg-rim: rgb(255 255 255 / 0.9);
+  --lg-sheen: rgb(255 255 255 / 0.45);
+  --lg-drop: rgb(0 0 0 / 0.35);
+  color: var(--navy) !important;
+}
+.lg--lime:hover {
+  --lg-tint: rgb(255 252 140 / 0.88);
+}
+.lg--clear {
+  --lg-tint: rgb(255 255 255 / 0.3);
+}
+/* Lacivert zeminde: koyu cam, açık metin. */
+.lg--dark {
+  --lg-tint: rgb(255 255 255 / 0.07);
+  --lg-rim: rgb(255 255 255 / 0.6);
+  --lg-rim-soft: rgb(255 255 255 / 0.14);
+  --lg-sheen: rgb(255 255 255 / 0.16);
+  --lg-drop: rgb(0 0 0 / 0.55);
+  color: var(--ivory);
+}
+.lg--dark.lg--clear,
+[data-theme="dark"] .lg--clear,
+.site-header:not(.is-light) .lg--clear {
+  --lg-tint: rgb(255 255 255 / 0.1);
+  --lg-rim: rgb(255 255 255 / 0.55);
+  --lg-sheen: rgb(255 255 255 / 0.14);
+  color: var(--ivory);
+}
+
+/* Şeffaflık azaltma / Firefox yedeği yerine düz, okunur yüzey. */
+@media (prefers-reduced-transparency: reduce) {
+  .lg {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    --lg-tint: rgb(251 250 247 / 0.97);
+  }
+  .lg--navy {
+    --lg-tint: var(--navy);
+  }
+  .lg--lime {
+    --lg-tint: var(--lime);
+  }
+  .lg--dark,
+  .site-header:not(.is-light) .lg--clear {
+    --lg-tint: #0d2a55;
+  }
+  .lg::after {
+    display: none;
+  }
+}
+
+/* Kaydırmayla her karede dönüştürülen öğelerde geçiş olmamalı (gecikme yapar). */
+.story__feature.lg,
+.partner-slide__btn.lg {
+  transition: none;
+}
+
+/* Seçili süzgeç: lacivert tonlu cam. */
+.gallery__filter.lg[aria-pressed="true"] {
+  --lg-tint: rgb(6 32 69 / 0.9);
+  --lg-rim: rgb(255 255 255 / 0.55);
+  --lg-sheen: rgb(255 255 255 / 0.16);
+  color: var(--ivory);
+}

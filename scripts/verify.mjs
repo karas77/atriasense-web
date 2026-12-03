@@ -10,7 +10,7 @@ const url = process.argv[3] ?? "http://localhost:3300/";
 mkdirSync(out, { recursive: true });
 
 const STORY = [0, 0.03, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.5, 0.6, 0.66, 0.72, 0.78, 0.84, 0.9, 1];
-const SECTIONS = ["#urunler", "#hakkimizda", ".partners", ".color-transition", "#iletisim", ".site-footer"];
+const SECTIONS = ["#urunler", ".ink-transition", "#hakkimizda", ".partners", ".partners__marquee", ".color-transition", "#iletisim", ".site-footer"];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -52,7 +52,12 @@ async function run(name, viewport, opts = {}) {
     for (const sel of SECTIONS) {
       await page.evaluate((sel) => {
         const el = document.querySelector(sel);
-        const off = sel === ".color-transition" ? el.offsetHeight * 0.45 : 0;
+        const off =
+          sel === ".color-transition" || sel === ".ink-transition"
+            ? el.offsetHeight * 0.45
+            : sel === ".partners__marquee"
+              ? el.offsetHeight / 2 - window.innerHeight / 2
+              : 0;
         window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + off);
       }, sel);
       await wait(1400);

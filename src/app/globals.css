@@ -8,7 +8,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
-  --font-mono: var(--font-dm-mono);
   --font-heading: var(--font-display);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -34,6 +33,10 @@
 
 /* ───────── Marka token'ları (Atria marka kılavuzu) ───────── */
 :root {
+  /* Apple yazı kuralları (bkz. knowledge/concepts/apple-airpods-site-analizi.md).
+     Apple cihazlarında SF Pro yerel olarak çizilir; diğerlerinde Inter (next/font). */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --navy: #062045; /* Deep Navy */
   --paper: #fbfaf7; /* ürün videosunun zemini */
   --ink: #062045;
@@ -81,15 +84,17 @@
   html {
     background: var(--paper);
     color: var(--on-navy);
-    font-family: var(--font-body), system-ui, sans-serif;
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   body {
     background: var(--paper);
     color: var(--on-navy);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.47;
+    letter-spacing: -0.022em;
+    font-synthesis: none;
     overflow-x: clip;
   }
   img,
@@ -129,12 +134,12 @@ html.lenis body {
 }
 
 .eyebrow {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+  letter-spacing: -0.01em;
   color: var(--lime);
   margin: 0;
+  font-weight: 600;
 }
 [data-theme="light"] .eyebrow {
   color: var(--navy);
@@ -178,23 +183,36 @@ html.lenis body {
 }
 
 /* ───────── Üst menü ───────── */
+/* Yüzen liquid glass kapsül (iOS 26). Tema altındaki bölüme göre değişir. */
 .site-header {
   position: fixed;
-  inset: 0 0 auto;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   z-index: 120;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: clamp(0.75rem, 2svh, 1.25rem) var(--pad-x);
+  width: min(100% - 1.5rem, 76rem);
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  border-radius: 1.75rem;
   color: var(--on-navy);
   opacity: 0;
   transform: translateY(-12px);
+  pointer-events: none;
+}
+.site-header.lg {
+  --lg-tint: rgb(6 32 69 / 0.5);
+  --lg-rim: rgb(255 255 255 / 0.5);
+  --lg-sheen: rgb(255 255 255 / 0.12);
+  --lg-drop: rgb(0 0 0 / 0.4);
   transition:
     opacity 0.5s var(--ease-out),
     transform 0.5s var(--ease-out),
-    color 0.35s ease;
-  pointer-events: none;
+    color 0.35s ease,
+    background-color 0.35s ease;
 }
 .site-header.is-visible {
   opacity: 1;
@@ -204,27 +222,11 @@ html.lenis body {
 .site-header.is-light {
   color: var(--on-ivory);
 }
-/* Kaydırınca altındaki içerikle karışmasın: zemine göre yarı saydam bulanık bant. */
-.site-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(6 32 69 / 0.72);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  border-bottom: 1px solid rgb(254 253 240 / 0.08);
-  opacity: 0;
-  transition:
-    opacity 0.35s ease,
-    background 0.35s ease;
-}
-.site-header.is-scrolled::before {
-  opacity: 1;
-}
-.site-header.is-light::before {
-  background: rgb(251 250 247 / 0.82);
-  border-bottom-color: rgb(6 32 69 / 0.08);
+.site-header.lg.is-light {
+  --lg-tint: rgb(255 255 255 / 0.5);
+  --lg-rim: rgb(255 255 255 / 0.95);
+  --lg-sheen: rgb(255 255 255 / 0.4);
+  --lg-drop: rgb(6 32 69 / 0.2);
 }
 .site-header__brand {
   display: inline-flex;
@@ -239,10 +241,10 @@ html.lenis body {
   height: 40px;
 }
 .site-header__wordmark {
-  font-family: var(--font-display), serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 .site-header__nav ul {
   display: flex;
@@ -282,7 +284,7 @@ html.lenis body {
   gap: 0.5rem;
 }
 .site-header__lang {
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
 }
 .site-header__menu {
@@ -290,8 +292,8 @@ html.lenis body {
 }
 .mobile-nav {
   position: absolute;
-  top: calc(100% - 0.25rem);
-  right: var(--pad-x);
+  top: calc(100% + 0.5rem);
+  right: 0;
   min-width: 14rem;
   padding: 0.5rem;
   border-radius: 1.25rem;
@@ -403,8 +405,8 @@ html.lenis body {
   border-bottom: 1px solid rgb(254 253 240 / 0.14);
 }
 .about__mark {
-  font-family: var(--font-display), serif;
-  font-weight: 300;
+  font-family: var(--font-display);
+  font-weight: 600;
   color: var(--on-navy-muted);
 }
 .about__heading-wrap {
@@ -412,11 +414,11 @@ html.lenis body {
 }
 .about__heading .pixelated__text {
   margin: 0;
-  font-family: var(--font-display), serif;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(2.75rem, 6.6vw, 6.75rem);
   line-height: 1.06;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
 }
 .about__grid {
   display: grid;
@@ -434,11 +436,11 @@ html.lenis body {
 }
 .about__quote p {
   margin: 0;
-  font-family: var(--font-display), serif;
-  font-weight: 300;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(1.75rem, 3vw, 2.875rem);
   line-height: 1.18;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.005em;
   color: var(--lime);
 }
 .about__body {
@@ -456,32 +458,53 @@ html.lenis body {
 
 /* ───────── Kurumlar ───────── */
 .partners {
-  padding: clamp(4rem, 10svh, 7rem) var(--pad-x) clamp(5rem, 12svh, 9rem);
+  position: relative;
+  padding: clamp(5rem, 14svh, 9rem) 0 clamp(5rem, 12svh, 9rem);
   background: var(--navy);
+  overflow-x: clip;
 }
-.partners__eyebrow {
-  text-align: center;
-  margin-bottom: clamp(2rem, 5svh, 3.5rem);
+/* Neden varız'dan geçiş: kgunes "statement" satırları (scrub ile soluk → parlak). */
+.partners__statement {
+  width: min(100% - 2 * var(--pad-x), 76rem);
+  margin-inline: auto;
 }
-/* Sonsuz kayan logo şeridi; kenarlar maskeyle yumuşar. */
-.partners__marquee {
-  overflow: hidden;
-  margin-inline: calc(var(--pad-x) * -1);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+.partners__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 5.2vw, 5.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ivory);
+  will-change: transform, opacity, color;
+}
+.partners__line--accent {
+  color: var(--lime);
+}
+.partners__label {
+  width: min(100% - 2 * var(--pad-x), 76rem);
+  margin: clamp(6rem, 18svh, 12rem) auto 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(254 253 240 / 0.72);
 }
 .partners__marquee {
   position: relative;
-  padding-block: 2.5rem;
-  margin-block: -2.5rem;
+  margin-top: 1.5rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .partners__glow {
   position: absolute;
   top: 50%;
   width: clamp(14rem, 26vw, 22rem);
-  height: 55%;
+  height: 60%;
   border-radius: 50%;
-  filter: blur(36px);
-  opacity: 0.55;
+  filter: blur(40px);
+  opacity: 0.6;
   pointer-events: none;
   translate: 0 -50%;
 }
@@ -493,71 +516,49 @@ html.lenis body {
   right: 16%;
   background: radial-gradient(circle, rgb(62 107 255 / 0.95), transparent 70%);
 }
+.partners__viewport {
+  position: relative;
+  padding-inline: var(--pad-x);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.partners__viewport.is-dragging {
+  cursor: grabbing;
+}
 .partners__rail {
   position: relative;
   display: flex;
   width: max-content;
-  animation: partners-scroll 38s linear infinite;
-}
-.partners__marquee:hover .partners__rail,
-.partners__marquee:focus-within .partners__rail {
-  animation-play-state: paused;
-}
-@keyframes partners-scroll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 .partners__track {
   display: flex;
   gap: clamp(1rem, 2vw, 1.75rem);
-  padding: 0.75rem 0;
-  padding-right: clamp(1rem, 2vw, 1.75rem);
+  padding: 0.75rem clamp(1rem, 2vw, 1.75rem) 0.75rem 0;
   margin: 0;
   list-style: none;
+}
+.partner-slide {
+  will-change: transform;
 }
 .partner-slide__btn {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(14rem, 24vw, 20rem);
+  width: clamp(14rem, 22vw, 19rem);
   aspect-ratio: 16 / 10;
   padding: clamp(1.25rem, 2.6vw, 2.25rem);
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 1.5rem;
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0.05) 50%, rgb(255 255 255 / 0.02) 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 -1px 0 rgb(255 255 255 / 0.05),
-    0 24px 60px -28px rgb(0 0 0 / 0.7);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 0;
+  border-radius: 1.75rem;
   cursor: pointer;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.35s ease,
-    border-color 0.35s ease;
-}
-/* Üst köşedeki cam parlaması. */
-.partner-slide__btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.2) 0%, transparent 35%);
-  pointer-events: none;
-}
-.partner-slide__btn:hover {
-  transform: translateY(-6px);
-  border-color: rgb(205 252 138 / 0.5);
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.07) 50%, rgb(255 255 255 / 0.03) 100%);
 }
 .partner-slide__btn:focus-visible {
   outline: 3px solid var(--lime);
   outline-offset: 4px;
 }
 .partner-slide__btn img {
+  position: relative;
   width: auto;
   height: auto;
   max-width: 78%;
@@ -566,7 +567,7 @@ html.lenis body {
   pointer-events: none;
   /* Cam üzerinde okunurluk için logolar tek renk (açık). */
   filter: brightness(0) invert(1);
-  opacity: 0.92;
+  opacity: 0.94;
 }
 .partner-slide__btn--square img {
   max-height: clamp(5rem, 8vw, 7rem);
@@ -574,18 +575,15 @@ html.lenis body {
 .partners__hint {
   margin-top: 1.25rem;
   text-align: center;
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  color: rgb(254 253 240 / 0.7);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  color: rgb(254 253 240 / 0.72);
 }
 @media (prefers-reduced-motion: reduce) {
   .partners__marquee {
     mask-image: none;
-    margin-inline: 0;
   }
   .partners__rail {
-    animation: none;
     width: auto;
     justify-content: center;
   }
@@ -595,6 +593,62 @@ html.lenis body {
     padding-right: 0;
   }
   .partners__track[aria-hidden="true"] {
+    display: none;
+  }
+  .partners__viewport {
+    cursor: auto;
+  }
+}
+
+/* ───────── Kağıt → lacivert geçiş (Neden varız girişi) ───────── */
+.ink-transition {
+  position: relative;
+  height: 160svh;
+  background: var(--paper);
+  clip-path: inset(0 0 -1px);
+}
+.ink-transition__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ink-transition__ink {
+  position: absolute;
+  inset: 0;
+  height: 180%;
+  pointer-events: none;
+  /* color-transition kağıdının tersi: lacivert saydamlıkla gelir. */
+  background: linear-gradient(
+    to bottom,
+    rgb(6 32 69 / 0) 0%,
+    rgb(6 32 69 / 0.04) 5%,
+    rgb(6 32 69 / 0.18) 12%,
+    rgb(6 32 69 / 0.5) 22%,
+    rgb(6 32 69 / 0.82) 32%,
+    var(--navy) 40%
+  );
+  transform: translateY(65%);
+}
+.ink-transition__mark {
+  position: relative;
+  width: clamp(7rem, 14vw, 11rem);
+  height: auto;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-transition {
+    height: 40svh;
+    background: linear-gradient(var(--paper), var(--navy));
+  }
+  .ink-transition__stage {
+    position: relative;
+    height: 40svh;
+  }
+  .ink-transition__ink,
+  .ink-transition__mark {
     display: none;
   }
 }
@@ -627,13 +681,13 @@ html.lenis body {
   border-radius: 999px;
   background: var(--lime);
   color: var(--navy);
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-weight: 600;
 }
 .partner-dialog__title {
-  font-family: var(--font-display), serif;
+  font-family: var(--font-display);
   font-size: 1.75rem;
   line-height: 1.12;
   font-weight: 600;
@@ -654,11 +708,11 @@ html.lenis body {
 /* Hakkımızda alıntı kaynağı ve altbilgi LinkedIn bağlantısı. */
 .about__quote-cite {
   margin-top: 1rem;
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: rgb(254 253 240 / 0.7);
+  font-weight: 600;
 }
 .about__quote-cite cite {
   font-style: normal;
@@ -732,17 +786,17 @@ html.lenis body {
   );
   -webkit-background-clip: text;
   background-clip: text;
-  font-family: var(--font-display), serif;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(2.75rem, 8.6vw, 9.75rem);
   line-height: 1.06;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.015em;
 }
 .color-transition__heading > span {
   display: block;
 }
 .color-transition__heading > span + span {
-  font-weight: 300;
+  font-weight: 600;
 }
 
 /* ───────── İletişim ───────── */
@@ -770,11 +824,11 @@ html.lenis body {
 }
 .contact__heading {
   margin: 0;
-  font-family: var(--font-display), serif;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(2.5rem, 5.2vw, 5.25rem);
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 .contact__lead,
 .contact__note {
@@ -789,8 +843,8 @@ html.lenis body {
 }
 .contact__faq-heading {
   margin: 0 0 0.5rem;
-  font-family: var(--font-display), serif;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1.5rem;
 }
 .faq__item {
@@ -823,8 +877,8 @@ html.lenis body {
 }
 .contact__form-title {
   margin: 0;
-  font-family: var(--font-display), serif;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1.75rem;
 }
 .field {
@@ -871,8 +925,8 @@ html.lenis body {
 }
 .contact__success h3 {
   margin: 0;
-  font-family: var(--font-display), serif;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1.75rem;
 }
 .contact__success p {
@@ -899,10 +953,10 @@ html.lenis body {
 }
 .site-footer__tagline {
   margin: 0;
-  font-family: var(--font-display), serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 4.5rem);
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 .site-footer__meta {
   display: flex;
@@ -911,11 +965,11 @@ html.lenis body {
   margin: 0;
 }
 .site-footer__meta dt {
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--on-ivory-muted);
+  font-weight: 600;
 }
 .site-footer__meta dd {
   display: flex;
@@ -928,7 +982,7 @@ html.lenis body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--on-ivory-muted);
 }

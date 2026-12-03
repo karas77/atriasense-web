@@ -146,3 +146,63 @@ Plan → uygulama:
 - Kenar yumuşatma %3'e indi (geniş yumuşatma saat kayışını soldurdu).
 - Ölçüm (shots-r1d): 40px hücrelerde zemin ortalaması #FBFAF7'den en fazla 0.2-0.9
   seviye (masaüstü/mobil; yalnız merceğe giriş bulanık karelerinde içerik nedeniyle ≈2).
+
+---
+
+## Revizyon 2 (2026-12-03)
+
+### Araştırma (ayrıntı: IkinciBeyin/knowledge/concepts/apple-airpods-site-analizi.md ve kgunes-site-analizi.md ek bölümü)
+- Apple AirPods Pro: SF Pro Display/Text, başlıklar 600 ağırlık; 96/56/28/24/21/17/12 ölçeği,
+  negatif tracking büyük boyutta (-0.015em), gövde 17px/-0.022em; ikincil metin #6e6e73;
+  hap butonlar 12×22; 980/692/%87.5 genişlik; bölüm boşluğu 80-160px; AnimSystem
+  keyframe'leri `t - 100vh` → `b`, sınıf + 400ms ease-in-out opaklık, .3s cubic-bezier(0,0,.5,1).
+- kgunes: markalar dalgası `y = 18 sin d + 11 sin 2d`, `rot = 2.4 cos d + 1.5 cos 2d`,
+  kaydırma ofseti `−progress·loop·1.8` + quickTo 0.35s; şeride geçişte iki satır karşı
+  yönlerden (x ±42, y 28) gri→fildişi, scrub .32. Pikselli başlık algoritması not edildi
+  (bizdeki PixelatedHeading korunuyor).
+
+### Plan
+1. **Tipografi (tüm site):** font yığını `-apple-system, BlinkMacSystemFont, "SF Pro Display"/"SF Pro Text",
+   Inter (next/font), Helvetica Neue…`; SF dosyası kopyalanmaz. Display 600 ağırlık, tracking
+   -0.015/-0.01/-0.005em, gövde 17px/1.47/-0.022em; etiketler (eski mono büyük harf) 17-21px/600
+   cümle düzeni. Türkçe: display satır yüksekliği ≥ 1.06 korunur.
+2. **Kağıt → lacivert geçişi** (`ink-transition.tsx`): Neden varız'dan önce 160svh bölüm,
+   yapışkan sahne; alttan yükselen lacivert "mürekkep" katmanı (üst kenarı kgunes kağıt
+   gradyanının tersi) yPercent 65 → −40 scrub; ortada amblem belirir; menü teması kağıt yarı
+   saydamlık noktasında koyuya geçer. Mevcut lacivert→bej geçişin aynası.
+3. **Neden varız → Kurumlar geçişi** (kgunes): Kurumlar başlığı iki satırlık ifade; satırlar
+   karşı yönlerden (x ±42px, y 28px) kayarken soluk griden fildişine döner (scrub .32,
+   top 90% → top 48%); "Kurumlar /" etiketi; şerit 18svh aşağıda.
+4. **Dalga şeridi:** CSS marquee yerine JS: iki kopya, döngü genişliği, zaman (yavaş akış) +
+   kaydırma ofseti (quickTo 0.35s), her kartta kgunes dalga formülü (y ve dönüş), ekran dışı
+   kartlar gizli; fareyle sürükleme + atalet; sürüklemeden sonra tıklama yutulur; klavye
+   odağında kart görünür konuma kayar; hover/odakta akış durur. Reduced-motion: sabit sıra.
+5. **Liquid glass** (`lib/liquid-glass.ts`, `components/liquid-glass.tsx`, `app/glass.css`):
+   `.lg` sınıfı; her öğe boyutu için yuvarlatılmış dikdörtgen SDF'den canvas ile bükme haritası
+   (kenara yaklaştıkça artan, içe doğru örnekleme = mercek), SVG filtre: hafif blur →
+   3 × feDisplacementMap (R/G/B farklı ölçek = renk ayrışması) → screen birleştirme →
+   doygunluk; `backdrop-filter: url(#lg-…)` yalnız Chromium'da (UA brands ile tespit),
+   diğerlerinde `blur + saturate` cam. Kenar parlaması (specular) için gradyan çerçeve
+   (mask-composite) + iç gölgeler; derinlik gölgesi. Varyantlar: açık, lacivert tonlu,
+   lime tonlu, koyu (lacivert zeminde). Uygulananlar: üst menü (yüzen kapsül), ürün 01-04
+   kartları (gözlük + saat), kurum kartları, butonlar (Talep bırak, dil, menü, süzgeçler,
+   form gönder, ışık kutusu ve diyalog düğmeleri). `prefers-reduced-transparency` → düz
+   zemin; kontrast AA (ton saydamlığı hesaplı).
+6. **Doğrulama:** 1440x900 + 390x844 ekran görüntüleri, geri kaydırma, sabit sahnede kare
+   süreleri (rAF aralıkları, glass açık/kapalı karşılaştırma).
+
+### Revizyon 2 sonuç (2026-12-03)
+- Uygulandı: Apple tipografisi (SF yığını + Inter yedeği, 600 başlık, -0.015/-0.01/-0.005em,
+  gövde 17px/1.47/-0.022em, etiketler 17-21px/600 cümle düzeni) tüm sitede; kağıt→lacivert
+  `InkTransition` (160svh, mürekkep yPercent 65→−40, amblem); Kurumlar'da kgunes geçiş
+  satırları + dalga şeridi (akış 38px/sn, kaydırma ×1.8, sürükleme/atalet, klavye odağı
+  ortalar, reduced-motion sabit sıra); liquid glass (`.lg`) menü kapsülü, ürün kartları,
+  kurum kartları, butonlar, süzgeçler, ışık kutusu düğmeleri.
+- Performans (Edge headless, 1440x900, hikâye boyunca tekerlek kaydırma):
+  ilk sürüm her `.lg`'de SVG kırılma → ort 20.7 ms, p95 41.7 ms (takılma).
+  Ölçümle bulunan maliyet: ürün kartları (8 adet, arka plan her karede değişiyor).
+  Çözüm: ürün kartları `data-lg-svg="off"` (bulanık cam + kenar parlaması; arkaları düz
+  kağıt olduğundan kırılma zaten görünmez), menü `data-lg-quality="lite"` (tek bükme).
+  Son: ort 8.2 ms (122 fps), p95 13.9 ms; glass kapalı 7.3/7.4 ms. CPU ×4 yavaşlatmada
+  ort 13.6 ms, p95 34.7 ms (glass kapalı ×4: 10.8 / 27.8 ms).
+- Yerel git deposu açıldı (uzak yok): Revizyon 2 öncesi anlık görüntü + sonuç commit'i.

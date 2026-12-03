@@ -110,7 +110,7 @@ export function Gallery() {
             <button
               key={f}
               type="button"
-              className="gallery__filter"
+              className="gallery__filter lg lg--clear"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
@@ -181,13 +181,13 @@ export function Gallery() {
                 </span>
               </figcaption>
             </figure>
-            <button type="button" className="lightbox__btn lightbox__close" onClick={close} aria-label={g.close}>
+            <button type="button" className="lg lg--dark lightbox__btn lightbox__close" onClick={close} aria-label={g.close}>
               <X size={20} aria-hidden="true" />
             </button>
-            <button type="button" className="lightbox__btn lightbox__prev" onClick={() => step(-1)} aria-label={g.prev}>
+            <button type="button" className="lg lg--dark lightbox__btn lightbox__prev" onClick={() => step(-1)} aria-label={g.prev}>
               <ChevronLeft size={22} aria-hidden="true" />
             </button>
-            <button type="button" className="lightbox__btn lightbox__next" onClick={() => step(1)} aria-label={g.next}>
+            <button type="button" className="lg lg--dark lightbox__btn lightbox__next" onClick={() => step(1)} aria-label={g.next}>
               <ChevronRight size={22} aria-hidden="true" />
             </button>
           </div>

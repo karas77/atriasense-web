@@ -18,10 +18,9 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         // Atria marka varyantları
-        lime: "bg-[var(--lime)] text-[var(--navy)] font-semibold hover:bg-[var(--canary)]",
-        navy: "bg-[var(--navy)] text-[var(--ivory)] font-semibold hover:bg-[#0b2f63]",
-        "outline-current":
-          "border-[color-mix(in_srgb,currentColor_30%,transparent)] bg-transparent text-current hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]",
+        lime: "lg lg--lime text-[var(--navy)] font-semibold",
+        navy: "lg lg--navy text-[var(--ivory)] font-semibold",
+        "outline-current": "lg lg--clear text-current",
       },
       size: {
         default:

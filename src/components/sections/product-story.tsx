@@ -165,7 +165,7 @@ export function ProductStory() {
           </div>
           <ol className="story__features story__features--lens">
             {s.lens.features.map((f, i) => (
-              <li key={f.title} className={`story__feature story__feature--${i}`} data-win={`lens-${i}`}>
+              <li key={f.title} className={`story__feature story__feature--${i} lg`} data-win={`lens-${i}`} data-lg-svg="off">
                 <span className="story__num" aria-hidden="true">
                   {num(i)}
                 </span>
@@ -186,7 +186,7 @@ export function ProductStory() {
           </div>
           <ol className="story__features story__features--watch">
             {s.watch.features.map((f, i) => (
-              <li key={f.title} className={`story__feature story__feature--${i}`} data-win={`watch-${i}`}>
+              <li key={f.title} className={`story__feature story__feature--${i} lg`} data-win={`watch-${i}`} data-lg-svg="off">
                 <span className="story__num" aria-hidden="true">
                   {num(i)}
                 </span>

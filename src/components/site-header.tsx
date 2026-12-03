@@ -71,12 +71,13 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "site-header",
+        "site-header lg",
         theme === "light" && "is-light",
         scrolled && "is-scrolled",
         "is-visible",
       )}
       data-open={open || undefined}
+      data-lg-quality="lite"
     >
       <a href="#top" className="site-header__brand" aria-label={t.nav.home} onClick={(e) => go("top", e)}>
         <img src="/img/emblem-96.webp" alt="" width={40} height={40} className="site-header__emblem" />

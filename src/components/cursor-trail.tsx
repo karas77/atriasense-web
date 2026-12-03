@@ -9,6 +9,7 @@ const WORD_H = 8; // ATRIA yazısının yüksekliği (px)
 
 /** Kendi zemini olan kutular: desen bunların üstüne çizilmez. */
 const BOXES = [
+  ".lg",
   ".site-header",
   ".mobile-nav",
   ".gallery__tile",
@@ -169,7 +170,7 @@ export function CursorTrail() {
       const out: Box[] = [];
       document.querySelectorAll(BOXES).forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (!hits(r)) return;
+        if (!hits(r) || !visible(el)) return;
         const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
         out.push({ x: r.left - 2, y: r.top - 2, w: r.width + 4, h: r.height + 4, r: Math.min(radius + 2, r.height / 2) });
       });

@@ -21,7 +21,7 @@ const BOUNDS = frameBounds as [number, number, number, number][];
  */
 const FRAMING = {
   lens: { land: { x: 0.5, y: 0.55, h: 0.25, w: 0.4 }, port: { x: 0.5, y: 0.47, h: 0.2, w: 0.86 } },
-  watch: { land: { x: 0.5, y: 0.53, h: 0.62, w: 0.32 }, port: { x: 0.5, y: 0.4, h: 0.38, w: 0.68 } },
+  watch: { land: { x: 0.5, y: 0.53, h: 0.62, w: 0.32 }, port: { x: 0.5, y: 0.355, h: 0.34, w: 0.64 } },
 } as const;
 
 /** Bekleme karesinde (144) gözlüğün hedef boyutu. */
