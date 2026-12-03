@@ -9,9 +9,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Kağıt → lacivert geçişi: lacivert → bej "kağıt" geçişinin (color-transition) aynası.
- * 160svh bölüm, 100svh yapışkan sahne; üst kenarı yumuşak gradyanlı lacivert "mürekkep"
- * katmanı yPercent 65 → −40 kaydırmayla yükselir ve sahneyi kaplar. Ortadaki amblem
- * mürekkep geldikçe belirir. Menü teması mürekkebin yarı saydam noktası menüye
+ * 100svh bölüm (yapışkan değil: Neden varız ardından boşluksuz gelir); üst kenarı yumuşak
+ * gradyanlı lacivert "mürekkep" katmanı, bölüm ekrana girerken yPercent 65 → −40
+ * yükselir ve bölüm ekranı tam kapladığında (top top) tamamen laciverttir. Ortadaki
+ * amblem mürekkeple belirir, bölüm yukarı kayarken menüye ulaşmadan söner. Menü teması mürekkebin yarı saydam noktası menüye
  * ulaşınca koyuya döner. Hareket azaltmada düz bir gradyan bant kalır.
  */
 export function InkTransition() {
@@ -41,24 +42,21 @@ export function InkTransition() {
             scrollTrigger: {
               trigger: el,
               start: "top bottom",
-              end: "bottom bottom",
+              end: "top top",
               scrub: true,
               invalidateOnRefresh: true,
               onRefresh: sync,
             },
           },
         );
-        gsap.fromTo(
-          mark,
-          { autoAlpha: 0, scale: 0.86, y: 40 },
-          {
-            autoAlpha: 1,
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top 10%", end: "bottom bottom", scrub: 0.4 },
-          },
-        );
+        // Amblem: mürekkep ortayı kaplarken belirir, bölüm yukarı kaymaya başlayınca
+        // (menüye ulaşmadan, Neden varız içeriği gelmeden) küçülerek söner.
+        gsap
+          .timeline({
+            scrollTrigger: { trigger: el, start: "top 55%", end: "top -35%", scrub: 0.4 },
+          })
+          .fromTo(mark, { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, ease: "power1.out", duration: 0.55 })
+          .to(mark, { autoAlpha: 0, scale: 0.9, ease: "power1.in", duration: 0.45 }, 0.62);
         sync();
       });
       return () => mm.revert();

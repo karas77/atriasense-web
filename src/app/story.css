@@ -310,44 +310,60 @@
   .story__head--watch .story__head-lead {
     display: block;
   }
+  /* Saat bilgileri: üç sütunlu ızgara (sol kartlar | saat | sağ kartlar), satırlar
+     arasında boşluk; kartlar hiçbir ekran yüksekliğinde üst üste binmez. Başlık sol
+     üstte, kartlar sütunun altına yaslanır. */
   .story__features--watch {
-    position: static;
-    display: block;
+    position: absolute;
+    top: calc(var(--head-h) + 2svh);
+    bottom: clamp(1.25rem, 5svh, 3rem);
+    left: var(--pad-x);
+    right: var(--pad-x);
+    display: grid;
+    grid-template-columns: var(--col) 1fr var(--col);
+    grid-template-rows: 1fr auto auto;
+    row-gap: clamp(0.75rem, 2svh, 1.25rem);
+    align-items: end;
   }
   .story__features--watch .story__feature {
-    position: absolute;
-  }
-  .story__features--watch .story__feature.lg {
-    padding: 1rem 1.25rem 1.125rem;
-    border-radius: 1.5rem;
-  }
-  .story__features--watch .story__num {
-    font-size: clamp(2.25rem, 3.6vw, 3.75rem);
-  }
-  .story__features--watch .story__feature-title {
-    font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
-  }
-  .story__features--watch .story__feature-text {
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    position: relative;
+    width: auto;
   }
   .story__features--watch .story__feature--0 {
-    left: var(--pad-x);
-    top: 45svh;
+    grid-area: 2 / 1;
   }
   .story__features--watch .story__feature--1 {
-    left: var(--pad-x);
-    top: 68svh;
+    grid-area: 3 / 1;
   }
   .story__features--watch .story__feature--2 {
-    right: var(--pad-x);
-    top: 26svh;
+    grid-area: 2 / 3;
     text-align: right;
   }
   .story__features--watch .story__feature--3 {
-    right: var(--pad-x);
-    top: 52svh;
+    grid-area: 3 / 3;
     text-align: right;
+  }
+  /* Kart ölçüsü ekran yüksekliğiyle ölçeklenir (922px ve 800px'te de sığar). */
+  .story__feature.lg,
+  .story__features--watch .story__feature.lg {
+    padding: clamp(0.75rem, 1.7svh, 1.125rem) clamp(1rem, 1.6vw, 1.25rem) clamp(0.875rem, 1.9svh, 1.25rem);
+    border-radius: clamp(1.125rem, 2.4svh, 1.5rem);
+  }
+  .story__num,
+  .story__features--watch .story__num {
+    font-size: clamp(1.75rem, min(3.6vw, 5.2svh), 3.5rem);
+  }
+  .story__feature-title,
+  .story__features--watch .story__feature-title {
+    font-size: clamp(1rem, min(1.4vw, 2.3svh), 1.3125rem);
+  }
+  .story__feature-text,
+  .story__features--watch .story__feature-text {
+    font-size: clamp(0.8125rem, min(1.05vw, 1.75svh), 0.9375rem);
+    line-height: 1.5;
+  }
+  .story__head--watch .story__head-lead {
+    font-size: clamp(0.8125rem, 1.75svh, 0.9375rem);
   }
 }
 

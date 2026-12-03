@@ -206,3 +206,21 @@ Plan → uygulama:
   Son: ort 8.2 ms (122 fps), p95 13.9 ms; glass kapalı 7.3/7.4 ms. CPU ×4 yavaşlatmada
   ort 13.6 ms, p95 34.7 ms (glass kapalı ×4: 10.8 / 27.8 ms).
 - Yerel git deposu açıldı (uzak yok): Revizyon 2 öncesi anlık görüntü + sonuç commit'i.
+
+## Revizyon 3 (2026-12-03) — Aras 1920x922 Edge geri bildirimi
+Test boyutları artık her zaman: 1920x1080, 1920x922, 1440x900, 1440x800, 390x844
+(`scripts/verify-sizes.mjs`).
+- Galeri: eski konsept görseller (sarı-yeşil çerçeve, eski bileklik) çıkarıldı → 9 fotoğraf.
+- Kurumlar metni onaylandı.
+- Kağıt→lacivert geçiş: yapışkan sahne kaldırıldı; bölüm 85svh, mürekkep bölüm ekrana
+  girerken (top bottom → top top) yükselir. Amblem ortada mürekkeple belirir
+  (top 55%'ten), bölüm yukarı kayarken menüye ulaşmadan küçülüp söner (top −35%'te 0).
+  Boş lacivert ekran ve menü altına giren amblem giderildi.
+- Açık dikdörtgen: Neden varız zeminindeki lime radial parıltı (85% 20%, yarıçap 40%)
+  bölümün üst kenarına değip kesiliyordu; parıltı 82% 48%'e, 45%×32%'ye alındı.
+- Saat kartları: masaüstünde mutlak `top` değerleri yerine 3 sütunlu ızgara
+  (sol kartlar | saat | sağ kartlar), satır arası boşluk, kartlar alta yaslı → hiçbir
+  yükseklikte üst üste binmez. Kart dolgusu, numara, başlık ve metin boyutu
+  `min(vw, svh)` clamp'leriyle ekran yüksekliğine göre küçülür (800px'te de sığıyor).
+- Cam kartlardaki açık yatay şerit: ::after içindeki elips parıltının kenarıydı; yumuşak
+  dikey gradyanla değiştirildi, ürün kartlarında parıltı hafifletildi.

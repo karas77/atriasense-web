@@ -392,8 +392,10 @@ html.lenis body {
 .about {
   position: relative;
   padding: clamp(6rem, 16svh, 12rem) var(--pad-x);
+  /* Lime parıltı üst kenara değmez (kağıt→lacivert geçişiyle birleşim yerinde kutu
+     gibi görünüyordu). */
   background:
-    radial-gradient(50% 40% at 85% 20%, rgb(205 252 138 / 0.07), transparent 70%),
+    radial-gradient(45% 32% at 82% 48%, rgb(205 252 138 / 0.06), transparent 70%),
     var(--navy);
 }
 .about__masthead {
@@ -603,14 +605,13 @@ html.lenis body {
 /* ───────── Kağıt → lacivert geçiş (Neden varız girişi) ───────── */
 .ink-transition {
   position: relative;
-  height: 160svh;
+  height: 85svh;
   background: var(--paper);
   clip-path: inset(0 0 -1px);
 }
 .ink-transition__stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   display: grid;
   place-items: center;
   overflow: hidden;

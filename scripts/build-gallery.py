@@ -22,9 +22,6 @@ ITEMS = [
     ("watch-navy", V / "D_bant_lacivert_16x9.png", "auto"),
     ("lens-case", G / "hf_20260821_230227_88ff4247-5b41-4bf4-b970-e6aee14f2169 (2).png", None),
     ("lens-navy-views", G / "hf_20260822_182952_e8c62aef-8a82-4248-a133-f070fc053f31 (1).png", None),
-    ("lens-concept", O / "atrialens.webp", None),
-    ("band-concept", O / "wristband.webp", None),
-    ("emblem", O / "emblem.webp", None),
 ]
 
 
