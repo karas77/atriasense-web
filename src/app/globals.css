@@ -43,12 +43,12 @@
   --ink-muted: rgb(6 32 69 / 0.72);
   --navy-deep: #03142d;
   --night: #010003; /* açılış videosunun zemini */
-  --ivory: #fefdf0; /* Warm Ivory */
+  --ivory: #fbfaf7; /* Sayfanın tamamı aynı kırık beyaz (Revizyon 4); eski Warm Ivory #FEFDF0 */
   --lime: #cdfc8a; /* Electric Lime */
   --canary: #fffc8c; /* Pastel Canary */
   --blue: #3e6bff;
-  --on-navy: #fefdf0;
-  --on-navy-muted: rgb(254 253 240 / 0.74);
+  --on-navy: #fbfaf7;
+  --on-navy-muted: rgb(251 250 247 / 0.74);
   --on-ivory: #062045;
   --on-ivory-muted: rgb(6 32 69 / 0.74);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -203,8 +203,10 @@ html.lenis body {
   transform: translateY(-12px);
   pointer-events: none;
 }
+/* Ton yeterince yoğun: menünün arkasından geçen büyük başlıklar okunur bir
+   "ikinci görüntü" gibi görünmesin (Revizyon 4). */
 .site-header.lg {
-  --lg-tint: rgb(6 32 69 / 0.5);
+  --lg-tint: rgb(6 32 69 / 0.78);
   --lg-rim: rgb(255 255 255 / 0.5);
   --lg-sheen: rgb(255 255 255 / 0.12);
   --lg-drop: rgb(0 0 0 / 0.4);
@@ -223,7 +225,7 @@ html.lenis body {
   color: var(--on-ivory);
 }
 .site-header.lg.is-light {
-  --lg-tint: rgb(255 255 255 / 0.5);
+  --lg-tint: rgb(251 250 247 / 0.74);
   --lg-rim: rgb(255 255 255 / 0.95);
   --lg-sheen: rgb(255 255 255 / 0.4);
   --lg-drop: rgb(6 32 69 / 0.2);
@@ -391,12 +393,10 @@ html.lenis body {
 /* ───────── Neden varız ───────── */
 .about {
   position: relative;
-  padding: clamp(6rem, 16svh, 12rem) var(--pad-x);
-  /* Lime parıltı üst kenara değmez (kağıt→lacivert geçişiyle birleşim yerinde kutu
-     gibi görünüyordu). */
-  background:
-    radial-gradient(45% 32% at 82% 48%, rgb(205 252 138 / 0.06), transparent 70%),
-    var(--navy);
+  padding: clamp(4rem, 10svh, 7rem) var(--pad-x) clamp(6rem, 16svh, 12rem);
+  /* Düz lacivert: önceki lime radial parıltı geçişin altında açık bir leke/dikdörtgen
+     gibi görünüyordu (Revizyon 4). */
+  background: var(--navy);
 }
 .about__masthead {
   display: flex;
@@ -404,7 +404,7 @@ html.lenis body {
   align-items: baseline;
   padding-bottom: 1.25rem;
   margin-bottom: clamp(3rem, 8svh, 6rem);
-  border-bottom: 1px solid rgb(254 253 240 / 0.14);
+  border-bottom: 1px solid rgb(251 250 247 / 0.14);
 }
 .about__mark {
   font-family: var(--font-display);
@@ -490,7 +490,7 @@ html.lenis body {
   font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: rgb(254 253 240 / 0.72);
+  color: rgb(251 250 247 / 0.72);
 }
 .partners__marquee {
   position: relative;
@@ -579,7 +579,7 @@ html.lenis body {
   text-align: center;
   font-size: 0.875rem;
   letter-spacing: -0.01em;
-  color: rgb(254 253 240 / 0.72);
+  color: rgb(251 250 247 / 0.72);
 }
 @media (prefers-reduced-motion: reduce) {
   .partners__marquee {
@@ -605,20 +605,15 @@ html.lenis body {
 /* ───────── Kağıt → lacivert geçiş (Neden varız girişi) ───────── */
 .ink-transition {
   position: relative;
-  height: 85svh;
+  z-index: 2;
+  height: 100svh;
   background: var(--paper);
-  clip-path: inset(0 0 -1px);
-}
-.ink-transition__stage {
-  position: relative;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  /* Mürekkebin gradyanlı üst kısmı ürün hikâyesinin sonuna taşabilsin (sert kenar yok). */
+  clip-path: inset(-100svh 0 -1px);
 }
 .ink-transition__ink {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
   height: 180%;
   pointer-events: none;
   /* color-transition kağıdının tersi: lacivert saydamlıkla gelir. */
@@ -633,20 +628,23 @@ html.lenis body {
   );
   transform: translateY(65%);
 }
+/* Amblem ekranın ortasına sabit: bölümle birlikte kaymaz, menünün altına giremez. */
 .ink-transition__mark {
-  position: relative;
-  width: clamp(7rem, 14vw, 11rem);
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 40;
+  width: clamp(7rem, 12vw, 10rem);
   height: auto;
+  translate: -50% -50%;
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .ink-transition {
     height: 40svh;
     background: linear-gradient(var(--paper), var(--navy));
-  }
-  .ink-transition__stage {
-    position: relative;
-    height: 40svh;
   }
   .ink-transition__ink,
   .ink-transition__mark {
@@ -712,7 +710,7 @@ html.lenis body {
   font-family: var(--font-body);
   font-size: 0.8125rem;
   letter-spacing: -0.01em;
-  color: rgb(254 253 240 / 0.7);
+  color: rgb(251 250 247 / 0.7);
   font-weight: 600;
 }
 .about__quote-cite cite {
@@ -757,11 +755,11 @@ html.lenis body {
   /* kgunes'teki değerlerin birebir aynısı: kağıt saydamlıkla açılır. */
   background: linear-gradient(
     to bottom,
-    rgb(254 253 240 / 0) 0%,
-    rgb(254 253 240 / 0.04) 5%,
-    rgb(254 253 240 / 0.18) 12%,
-    rgb(254 253 240 / 0.5) 22%,
-    rgb(254 253 240 / 0.82) 32%,
+    rgb(251 250 247 / 0) 0%,
+    rgb(251 250 247 / 0.04) 5%,
+    rgb(251 250 247 / 0.18) 12%,
+    rgb(251 250 247 / 0.5) 22%,
+    rgb(251 250 247 / 0.82) 32%,
     var(--ivory) 40%
   );
   transform: translateY(65%);
@@ -863,6 +861,30 @@ html.lenis body {
   font-size: 1rem;
   line-height: 1.65;
   color: var(--on-ivory-muted);
+}
+.contact__card-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.contact__glow {
+  position: absolute;
+  z-index: -1;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.contact__glow--lime {
+  top: -6%;
+  right: -8%;
+  background: radial-gradient(circle, rgb(205 252 138 / 0.9), transparent 68%);
+}
+.contact__glow--blue {
+  bottom: -8%;
+  left: -10%;
+  background: radial-gradient(circle, rgb(62 107 255 / 0.55), transparent 68%);
 }
 .contact__card {
   position: relative;

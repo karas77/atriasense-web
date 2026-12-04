@@ -40,8 +40,10 @@ for (const size of sizes) {
   }
   await page.evaluate(() => document.querySelector("#hakkimizda").scrollIntoView());
   await shot("about");
-  await page.evaluate(() => document.querySelector("#urunler").scrollIntoView());
-  await shot("gallery");
+  await page.evaluate(() => document.querySelector("#iletisim").scrollIntoView());
+  await shot("contact");
+  await page.evaluate(() => document.querySelector(".color-transition").scrollIntoView());
+  await shot("paper");
   await browser.close();
   console.log("ok", size);
 }

@@ -10,7 +10,7 @@ const url = process.argv[3] ?? "http://localhost:3300/";
 mkdirSync(out, { recursive: true });
 
 const STORY = [0, 0.03, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.5, 0.6, 0.66, 0.72, 0.78, 0.84, 0.9, 1];
-const SECTIONS = ["#urunler", ".ink-transition", "#hakkimizda", ".partners", ".partners__marquee", ".color-transition", "#iletisim", ".site-footer"];
+const SECTIONS = [".ink-transition", "#hakkimizda", ".partners", ".partners__marquee", ".color-transition", "#iletisim", ".site-footer"];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -11,33 +11,6 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto(url, { waitUntil: "load" });
 await wait(2000);
 
-await page.evaluate(() => document.querySelector("#urunler").scrollIntoView());
-await wait(1200);
-const tile = page.locator(".gallery__tile").first();
-await tile.focus();
-await page.keyboard.press("Enter");
-await wait(600);
-const opened = await page.evaluate(() => ({
-  open: document.querySelector(".lightbox").open,
-  active: document.activeElement?.getAttribute("aria-label"),
-  count: document.querySelector(".lightbox__count")?.textContent,
-}));
-await page.screenshot({ path: join(out, "lightbox-1.png") });
-await page.keyboard.press("ArrowRight");
-await wait(400);
-const next = await page.evaluate(() => document.querySelector(".lightbox__count")?.textContent);
-await page.screenshot({ path: join(out, "lightbox-2.png") });
-// Odak hapsi: Tab birkaç kez basılınca odak diyalog içinde kalmalı.
-for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
-const trapped = await page.evaluate(() => !!document.activeElement?.closest(".lightbox"));
-await page.keyboard.press("Escape");
-await wait(400);
-const closed = await page.evaluate(() => ({
-  open: document.querySelector(".lightbox").open,
-  focusBack: document.activeElement?.classList.contains("gallery__tile"),
-}));
-console.log({ opened, next, trapped, closed });
-
 // İmleç izi: metnin ve kartların üstüne çizilmemeli.
 async function trail(name) {
   const box = await page.evaluate(() => [window.innerWidth, window.innerHeight]);
@@ -48,9 +21,9 @@ async function trail(name) {
   await wait(60);
   await page.screenshot({ path: join(out, name) });
 }
-await page.evaluate(() => document.querySelector(".gallery__grid").scrollIntoView({ block: "center" }));
+await page.evaluate(() => document.querySelector(".partners__marquee").scrollIntoView({ block: "center" }));
 await wait(1200);
-await trail("trail-gallery.png");
+await trail("trail-partners.png");
 await page.evaluate(() => window.scrollTo(0, 0));
 await wait(1200);
 await trail("trail-hero.png");
@@ -58,10 +31,12 @@ await page.evaluate(() => document.querySelector("#iletisim").scrollIntoView());
 await wait(1500);
 await trail("trail-contact.png");
 
-// Filtre
-await page.locator(".gallery__filter").nth(2).click();
-await wait(300);
-console.log("watch filter items:", await page.locator(".gallery__item").count());
+// Menü: "Ürünler" ürün hikâyesinin başına götürmeli.
+await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+await wait(800);
+await page.locator(".site-header__nav a[href='#urunler']").click();
+await wait(2200);
+console.log("urunler nav scrollY:", await page.evaluate(() => Math.round(window.scrollY)));
 
 // Dil geçişi
 await page.evaluate(() => window.scrollTo(0, 0));

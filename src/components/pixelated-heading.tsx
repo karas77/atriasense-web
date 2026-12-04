@@ -43,6 +43,7 @@ export function PixelatedHeading({
         const state = { pixel: 26 };
         let words: { text: string; x: number; y: number; h: number }[] = [];
         let font = "";
+        let letterSpacing = "0px";
         let color = "#000";
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -52,6 +53,7 @@ export function PixelatedHeading({
           canvas.height = Math.ceil(rect.height * dpr);
           const cs = getComputedStyle(heading);
           font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
           color = cs.color;
           words = [];
           const node = heading.firstChild;
@@ -83,8 +85,17 @@ export function PixelatedHeading({
           bctx.scale(sw / (w / dpr), sh / (h / dpr));
           bctx.font = font;
           bctx.fillStyle = color;
-          bctx.textBaseline = "middle";
-          for (const word of words) bctx.fillText(word.text, word.x, word.y + word.h / 2);
+          // Taban çizgisini CSS ile aynı hesapla: satır kutusu içinde içerik alanı
+          // (font ascent + descent) ortalanır. "middle" fonta göre birkaç px kayıyordu.
+          bctx.textBaseline = "alphabetic";
+          bctx.letterSpacing = letterSpacing;
+          const m = bctx.measureText("Hg");
+          const asc = m.fontBoundingBoxAscent;
+          const desc = m.fontBoundingBoxDescent;
+          for (const word of words) {
+            const y = asc && desc ? word.y + (word.h - (asc + desc)) / 2 + asc : word.y + word.h * 0.78;
+            bctx.fillText(word.text, word.x, y);
+          }
           bctx.restore();
           ctx.clearRect(0, 0, w, h);
           ctx.imageSmoothingEnabled = false;
@@ -111,7 +122,11 @@ export function PixelatedHeading({
         const trigger = ScrollTrigger.create({
           trigger: host,
           start: "top 92%",
-          onEnter: () => tween.play(),
+          onEnter: () => {
+            measure();
+            draw();
+            tween.play();
+          },
           onLeaveBack: () => tween.reverse(),
           onRefresh: (self) => {
             measure();
@@ -125,10 +140,17 @@ export function PixelatedHeading({
           measure();
           draw();
         });
+        // Başlığın sarması değişirse (genişlik, yazı tipi) kelime konumlarını yeniden ölç.
+        const ro = new ResizeObserver(() => {
+          measure();
+          draw();
+        });
+        ro.observe(host);
 
         return () => {
           tween.kill();
           trigger.kill();
+          ro.disconnect();
           host.classList.remove("is-pixelated", "is-sharp");
         };
       });

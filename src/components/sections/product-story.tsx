@@ -131,7 +131,7 @@ export function ProductStory() {
   );
 
   return (
-    <section id="top" ref={root} data-theme="light" className="story" aria-label={s.label}>
+    <section id="urunler" ref={root} data-theme="light" className="story" aria-label={s.label}>
       <div className="story__track">
         <div className="story__stage">
           {/* İlk kare: tuval hazır olana kadar aynı geometriyle görünür. */}
@@ -209,7 +209,7 @@ export function ProductStory() {
           <p className="story__lead">{s.hero.lead}</p>
         </div>
         <div className="story-static__block">
-          <img src="/img/still-lens-front.webp" alt={t.gallery.items.find((g) => g.id === "lens-front")?.alt ?? ""} width={1600} height={900} loading="lazy" />
+          <img src="/img/still-lens-front.webp" alt={s.lens.alt} width={1600} height={900} loading="lazy" />
           <div>
             <p className="story__eyebrow" lang="en">{s.lens.name}</p>
             <h2 className="story__heading">{s.lens.heading}</h2>
@@ -228,7 +228,7 @@ export function ProductStory() {
           <img src="/img/still-lens-ready.webp" alt={s.lens.ready} width={1600} height={900} loading="lazy" />
         </div>
         <div className="story-static__block">
-          <img src="/img/still-watch.webp" alt={t.gallery.items.find((g) => g.id === "watch-ivory")?.alt ?? ""} width={1600} height={900} loading="lazy" />
+          <img src="/img/still-watch.webp" alt={s.watch.alt} width={1600} height={900} loading="lazy" />
           <div>
             <p className="story__eyebrow" lang="en">{s.watch.name}</p>
             <h2 className="story__heading">{s.watch.heading}</h2>

@@ -51,7 +51,7 @@ export function Partners() {
             { autoAlpha: 0.18, color: "#5b6a85", x: i % 2 === 0 ? -42 : 42, y: 28 },
             {
               autoAlpha: 1,
-              color: i % 2 === 0 ? "#fefdf0" : "#cdfc8a",
+              color: i % 2 === 0 ? "#fbfaf7" : "#cdfc8a",
               x: 0,
               y: 0,
               ease: "none",

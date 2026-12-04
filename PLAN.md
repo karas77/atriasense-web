@@ -224,3 +224,30 @@ Test boyutları artık her zaman: 1920x1080, 1920x922, 1440x900, 1440x800, 390x8
   `min(vw, svh)` clamp'leriyle ekran yüksekliğine göre küçülür (800px'te de sığıyor).
 - Cam kartlardaki açık yatay şerit: ::after içindeki elips parıltının kenarıydı; yumuşak
   dikey gradyanla değiştirildi, ürün kartlarında parıltı hafifletildi.
+
+## Revizyon 4 (2026-12-04)
+- **Kağıt → lacivert (kök neden):** Amblem bölümün içinde normal akışta duruyordu; bölüm
+  yukarı kaydıkça amblem de menünün altına giriyor, altında bölümün kalan lacivert yarısı +
+  About üst boşluğu (~550px) boş kalıyordu. Çözüm: amblem `position: fixed` ile ekran
+  ortasına sabit (menünün altına giremez); tek ScrollTrigger ile giriş (bölüm "top 35%" →
+  "top top") ve çıkış (About "top bottom" → "top 45%") hesaplanır, içerik ortaya varmadan
+  söner; geri kaydırmada tersine oynar. Mürekkep bölümü 100svh, yapışkan değil;
+  gradyanı ürün hikâyesinin sonuna taşabilir (`clip-path: inset(-100svh 0 -1px)`).
+  About üst boşluğu `clamp(4rem,10svh,7rem)`'e indi.
+- **Sağdaki açık parıltı:** About zeminindeki lime radial gradyan tamamen kaldırıldı (düz lacivert,
+  1920x922'de örneklenen pikseller 6,32,69).
+- **"Pikselli başlık çakışması":** 1920x922'de gerçek tekerlek kaydırmasıyla 9 ofsette
+  yeniden üretildi. Çakışan çift görüntü, başlığın yüzen menü kapsülünün arkasından geçerken
+  cam kırılmasıyla görünmesiydi (ve koordinatör sayfasında yan yana kareler). Menü tonu
+  koyuda 0.78, açıkta 0.74 yapıldı, kırılma gücü 0.6, bulanıklık 3 → arkadaki yazı ikinci
+  görüntü gibi okunmuyor. Ayrıca pikselli başlık taban çizgisi font metrikleriyle (ascent/
+  descent) CSS'le aynı hesaplanıyor, harf aralığı uygulanıyor, oynatma başında ve boyut
+  değişince yeniden ölçülüyor.
+- **Galeri kaldırıldı:** bileşen, CSS, `public/gallery`, `build-gallery.py`, içerik tipleri.
+  "Ürünler" menüsü ürün hikâyesinin başına (`#urunler` artık hikâye bölümü) gider; logo da.
+- **Sonun rengi:** `--ivory` = `--on-navy` = #FBFAF7; kağıt geçişi, başlık gradyanı, iletişim,
+  altbilgi, diyalog ve mobil menü artık sitenin üstüyle aynı kırık beyaz.
+- **Form cam:** kart `lg lg--card` (arkasında yumuşak lime/mavi ışık, kırılma açık), alanlar
+  `lg lg--field` (bulanık cam, iç kenar çizgisi, odakta 2px lacivert outline, hata
+  durumunda kırmızı iç çizgi).
+- Doğrulama: 1920x922 (ileri 9 ofset + geri 5 ofset), 1920x1080, 1440x900, 390x844.

@@ -78,8 +78,10 @@ export function SiteHeader() {
       )}
       data-open={open || undefined}
       data-lg-quality="lite"
+      data-lg-strength="0.6"
+      data-lg-blur="3"
     >
-      <a href="#top" className="site-header__brand" aria-label={t.nav.home} onClick={(e) => go("top", e)}>
+      <a href="#urunler" className="site-header__brand" aria-label={t.nav.home} onClick={(e) => go("urunler", e)}>
         <img src="/img/emblem-96.webp" alt="" width={40} height={40} className="site-header__emblem" />
         <span className="site-header__wordmark">AtriaSense</span>
       </a>

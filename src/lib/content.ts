@@ -27,18 +27,6 @@ type Product = {
 };
 
 export type Feature = { title: string; text: string };
-export type GalleryCategory = "lens" | "watch";
-export type GalleryItem = {
-  id: string;
-  category: GalleryCategory;
-  size: "xl" | "l" | "m" | "s";
-  fit: "contain" | "cover";
-  width: number;
-  height: number;
-  alt: string;
-  caption: string;
-};
-
 export type Content = {
   meta: { title: string; description: string };
   skip: string;
@@ -66,21 +54,8 @@ export type Content = {
   story: {
     label: string;
     hero: { eyebrow: string; lineOne: string; lineTwo: string; lead: string; hint: string };
-    lens: { name: string; heading: string; features: Feature[]; ready: string };
-    watch: { name: string; heading: string; lead: string; features: Feature[] };
-  };
-  gallery: {
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    filterLabel: string;
-    filters: { all: string; lens: string; watch: string };
-    open: string;
-    close: string;
-    prev: string;
-    next: string;
-    of: string;
-    items: GalleryItem[];
+    lens: { name: string; heading: string; features: Feature[]; ready: string; alt: string };
+    watch: { name: string; heading: string; lead: string; features: Feature[]; alt: string };
   };
   about: {
     eyebrow: string;
@@ -246,50 +221,6 @@ const partners: Record<Lang, Partner[]> = {
 };
 
 
-// Galeri: public/gallery/<id>-{640,1280}.webp ve <id>-1280.avif (scripts/build-gallery.py).
-type GalleryBase = Omit<GalleryItem, "alt" | "caption">;
-const galleryBase: GalleryBase[] = [
-  { id: "lens-front", category: "lens", size: "xl", fit: "contain", width: 1080, height: 810 },
-  { id: "lens-three-quarter", category: "lens", size: "s", fit: "contain", width: 1078, height: 808 },
-  { id: "lens-side", category: "lens", size: "s", fit: "contain", width: 1152, height: 864 },
-  { id: "lens-rear", category: "lens", size: "s", fit: "contain", width: 1115, height: 835 },
-  { id: "watch-ivory", category: "watch", size: "l", fit: "cover", width: 1440, height: 1080 },
-  { id: "watch-closeup", category: "watch", size: "l", fit: "cover", width: 1199, height: 1312 },
-  { id: "lens-navy-views", category: "lens", size: "xl", fit: "cover", width: 3840, height: 2160 },
-  { id: "watch-navy", category: "watch", size: "m", fit: "cover", width: 1440, height: 1080 },
-  { id: "lens-case", category: "lens", size: "xl", fit: "cover", width: 2688, height: 1520 },
-];
-const galleryText: Record<Lang, Record<string, [alt: string, caption: string]>> = {
-  tr: {
-    "lens-front": ["AtriaLens akıllı gözlük, önden görünüm; menteşede Atria logosu", "AtriaLens · Önden"],
-    "lens-three-quarter": ["AtriaLens, üç çeyrek açıdan görünüm", "AtriaLens · Üç çeyrek"],
-    "lens-side": ["AtriaLens, yandan görünüm; ince sap ve menteşe", "AtriaLens · Yandan"],
-    "lens-rear": ["AtriaLens, arkadan üç çeyrek görünüm", "AtriaLens · Arkadan"],
-    "watch-ivory": ["Atria Attention akıllı saat; mavi ekranda Atria OS ve dolu halka", "Atria Attention · Hazır"],
-    "watch-closeup": ["Atria Attention ekranının yakın planı, Atria OS logosu", "Atria Attention · Yakın plan"],
-    "lens-navy-views": ["Lacivert çerçeveli AtriaLens; önden, üç çeyrek ve yandan", "AtriaLens · Lacivert çerçeve"],
-    "watch-navy": ["Lacivert zemin üzerinde Atria Attention akıllı saat", "Atria Attention · Lacivert"],
-    "lens-case": ["Kapağında Atria Sense amblemi olan açık kutusunda lacivert AtriaLens", "AtriaLens · Kutusunda"],
-  },
-  en: {
-    "lens-front": ["AtriaLens smart glasses, front view with the Atria logo on the hinge", "AtriaLens · Front"],
-    "lens-three-quarter": ["AtriaLens, three-quarter view", "AtriaLens · Three-quarter"],
-    "lens-side": ["AtriaLens, side view showing the slim temple and hinge", "AtriaLens · Side"],
-    "lens-rear": ["AtriaLens, rear three-quarter view", "AtriaLens · Rear"],
-    "watch-ivory": ["Atria Attention smartwatch with Atria OS and a full ring on its blue screen", "Atria Attention · Ready"],
-    "watch-closeup": ["Close-up of the Atria Attention screen showing the Atria OS logo", "Atria Attention · Close-up"],
-    "lens-navy-views": ["Navy-framed AtriaLens in front, three-quarter and side views", "AtriaLens · Navy frame"],
-    "watch-navy": ["Atria Attention smartwatch on a navy background", "Atria Attention · Navy"],
-    "lens-case": ["Navy AtriaLens in its open case with the Atria Sense emblem on the lid", "AtriaLens · In its case"],
-  },
-};
-const gallery = Object.fromEntries(
-  (["tr", "en"] as const).map((l) => [
-    l,
-    galleryBase.map((g) => ({ ...g, alt: galleryText[l][g.id][0], caption: galleryText[l][g.id][1] })),
-  ]),
-) as Record<Lang, GalleryItem[]>;
-
 export const content: Record<Lang, Content> = {
   tr: {
     meta: {
@@ -347,6 +278,7 @@ export const content: Record<Lang, Content> = {
         name: "AtriaLens",
         heading: "Konuşma, gözünün önünde kalır.",
         ready: "Gözlüğün camında yeşil yazı: Ready for AtriaSense?",
+        alt: "AtriaLens akıllı gözlük, önden görünüm",
         features: [
           { title: "Göz hizasında altyazı", text: "Konuşma anında yazıya döner ve göz hizanda belirir. Başını eğmen gerekmez." },
           { title: "Yalnızca sen görürsün", text: "Altyazıyı yalnızca gözlüğü takan kişi görür. Sohbet seninle karşındaki arasında kalır." },
@@ -358,6 +290,7 @@ export const content: Record<Lang, Content> = {
         name: "Atria Attention",
         heading: "Önemli sesler, bileğinde.",
         lead: "Konuşma dışındaki önemli sesleri bileğinde hissettiğin bir titreşimle haber verir.",
+        alt: "Atria Attention akıllı saat; ekranda Atria OS ve dolu halka",
         features: [
           { title: "Zil ve kapı", text: "Okul zili, kapı zili ya da kapının çalınması bileğinde hafif bir titreşime dönüşür." },
           { title: "Yangın alarmı", text: "Alarm öttüğünde, gözün başka yerdeyken bile seni hemen uyarır." },
@@ -365,19 +298,6 @@ export const content: Record<Lang, Content> = {
           { title: "Yalnızca önemli olan", text: "Her sesi değil, senin için önemli olanı bildirir." },
         ],
       },
-    },
-    gallery: {
-      eyebrow: "Ürünler",
-      heading: "Yakından bak.",
-      intro: "AtriaLens ve Atria Attention’ı farklı açılardan incele. Büyütmek için bir görsele dokun.",
-      filterLabel: "Ürüne göre süz",
-      filters: { all: "Tümü", lens: "AtriaLens", watch: "Atria Attention" },
-      open: "Büyüt",
-      close: "Kapat",
-      prev: "Önceki görsel",
-      next: "Sonraki görsel",
-      of: "/",
-      items: gallery.tr,
     },
     partners: {
       eyebrow: "Kurumlar",
@@ -491,6 +411,7 @@ export const content: Record<Lang, Content> = {
         name: "AtriaLens",
         heading: "Speech stays right in front of your eyes.",
         ready: "Green text on the lens: Ready for AtriaSense?",
+        alt: "AtriaLens smart glasses, front view",
         features: [
           { title: "Captions at eye level", text: "Speech turns into text as it happens and appears at eye level. No need to look down." },
           { title: "Only you see it", text: "Only the person wearing the glasses sees the captions. The conversation stays between you." },
@@ -502,6 +423,7 @@ export const content: Record<Lang, Content> = {
         name: "Atria Attention",
         heading: "Important sounds, on your wrist.",
         lead: "Lets you know about important sounds beyond speech with a vibration you feel on your wrist.",
+        alt: "Atria Attention smartwatch showing Atria OS and a full ring",
         features: [
           { title: "Bells and doors", text: "A school bell, a doorbell or a knock becomes a gentle vibration on your wrist." },
           { title: "Fire alarm", text: "When an alarm goes off, it alerts you right away, even when you are looking elsewhere." },
@@ -509,19 +431,6 @@ export const content: Record<Lang, Content> = {
           { title: "Only what matters", text: "Not every sound, only the ones that matter to you." },
         ],
       },
-    },
-    gallery: {
-      eyebrow: "Products",
-      heading: "Take a closer look.",
-      intro: "See AtriaLens and Atria Attention from different angles. Tap an image to enlarge it.",
-      filterLabel: "Filter by product",
-      filters: { all: "All", lens: "AtriaLens", watch: "Atria Attention" },
-      open: "Enlarge",
-      close: "Close",
-      prev: "Previous image",
-      next: "Next image",
-      of: "of",
-      items: gallery.en,
     },
     partners: {
       eyebrow: "Institutions",

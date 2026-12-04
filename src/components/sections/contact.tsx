@@ -117,7 +117,11 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="contact__card contact__reveal">
+        <div className="contact__card-wrap">
+          {/* Cam kartın arkasında kırılmayı görünür kılan yumuşak ışıklar. */}
+          <span className="contact__glow contact__glow--lime" aria-hidden="true" />
+          <span className="contact__glow contact__glow--blue" aria-hidden="true" />
+        <div className="contact__card contact__reveal lg lg--card" data-lg-strength="0.8">
           <AnimatePresence mode="wait" initial={false}>
             {status === "sent" ? (
               <motion.div
@@ -157,12 +161,12 @@ export function Contact() {
 
                 <div className="field">
                   <Label htmlFor="fullname">{f.name}</Label>
-                  <Input id="fullname" name="fullname" autoComplete="name" required minLength={2} />
+                  <Input className="lg lg--field" data-lg-svg="off" id="fullname" name="fullname" autoComplete="name" required minLength={2} />
                 </div>
 
                 <div className="field">
                   <Label htmlFor="email">{f.email}</Label>
-                  <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" required />
+                  <Input className="lg lg--field" data-lg-svg="off" id="email" name="email" type="email" autoComplete="email" inputMode="email" required />
                 </div>
 
                 <div className="field">
@@ -181,7 +185,8 @@ export function Contact() {
                       aria-labelledby="product-label"
                       aria-invalid={productError || undefined}
                       aria-describedby={productError ? "product-error" : undefined}
-                      className="w-full"
+                      className="w-full lg lg--field"
+                      data-lg-svg="off"
                     >
                       <SelectValue placeholder={f.productPlaceholder}>
                         {(value: string | null) =>
@@ -208,7 +213,7 @@ export function Contact() {
                   <Label htmlFor="note">
                     {f.note} <span className="field__optional">{f.optional}</span>
                   </Label>
-                  <Textarea id="note" name="note" rows={4} placeholder={f.placeholder} />
+                  <Textarea className="lg lg--field" data-lg-svg="off" id="note" name="note" rows={4} placeholder={f.placeholder} />
                 </div>
 
                 {status === "error" && (
@@ -237,6 +242,7 @@ export function Contact() {
               </motion.form>
             )}
           </AnimatePresence>
+        </div>
         </div>
       </div>
 
